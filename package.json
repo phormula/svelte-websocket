@@ -1,0 +1,65 @@
+{
+  "name": "svelte-websocket",
+  "version": "1.0.0",
+  "description": "Helpers for wiring websocket servers into SvelteKit dev and Node runtimes.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./vite": {
+      "import": "./dist/vitePlugin.js",
+      "types": "./dist/vitePlugin.d.ts"
+    },
+    "./websocket": {
+      "import": "./dist/websocket.js",
+      "types": "./dist/websocket.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "vite": "^7.0.0 || ^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "node --input-type=module -e \"Promise.all([import('./dist/index.js'), import('./dist/vitePlugin.js')]).then(([runtime, vite]) => console.log([...Object.keys(runtime), ...Object.keys(vite)].sort().join(',')))\""
+  },
+  "keywords": [
+    "svelte",
+    "sveltekit",
+    "vite",
+    "websocket",
+    "socket.io",
+    "realtime"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/compat": "^2.0.3",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.5.2",
+    "eslint": "^10.0.3",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.4.0",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.58.0",
+    "vite": "^8.0.3"
+  }
+}
